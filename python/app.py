@@ -5,12 +5,12 @@ jogador = "X"
 
 def verificar_vencedor():
     # Linhas
-    for i in range(3):
-        if botoes[i][0]["text"] == botoes[i][1]["text"] == botoes[i][2]["text"] != "":
+    for x in range(3):
+        if botoes[x][0]["text"] == botoes[x][1]["text"] == botoes[x][2]["text"] != "":
             return True
     # Colunas
-    for j in range(3):
-        if botoes[0][j]["text"] == botoes[1][j]["text"] == botoes[2][j]["text"] != "":
+    for y in range(3):
+        if botoes[0][y]["text"] == botoes[1][y]["text"] == botoes[2][y]["text"] != "":
             return True
     # Diagonal principal
     if botoes[0][0]["text"] == botoes[1][1]["text"] == botoes[2][2]["text"] != "":
@@ -21,11 +21,11 @@ def verificar_vencedor():
     
     return False
 
-def clicar(i, j):
+def clicar(x, y):
     global jogador
     
-    if botoes[i][j]["text"] == "":
-        botoes[i][j]["text"] = jogador
+    if botoes[x][y]["text"] == "":
+        botoes[x][y]["text"] = jogador
         
         if verificar_vencedor():
             messagebox.showinfo("Fim de Jogo", f"🎉 Jogador {jogador} venceu!")
@@ -38,20 +38,20 @@ def clicar(i, j):
 def reiniciar():
     global jogador
     jogador = "X"
-    for i in range(3):
-        for j in range(3):
-            botoes[i][j]["text"] = ""
+    for x in range(3):
+        for y in range(3):
+            botoes[x][y]["text"] = ""
 
 root = tk.Tk()
 root.title("Jogo da Velha - criador -> Henrique S.")
 
 botoes = [[None for _ in range(3)] for _ in range(3)]
 
-for i in range(3):
-    for j in range(3):
-        botoes[i][j] = tk.Button(root, text="", width=20, height=10,
-                                 command=lambda i=i, j=j: clicar(i, j))
-        botoes[i][j].grid(row=i, column=j)
+for x in range(3):
+    for y in range(3):
+        botoes[x][y] = tk.Button(root, text="", width=20, height=10,
+                                 command=lambda x=x, y=y: clicar(x, y))
+        botoes[x][y].grid(row=x, column=y)
 
 root.mainloop()
 
