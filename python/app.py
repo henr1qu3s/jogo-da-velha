@@ -1,4 +1,4 @@
-import tkinter as tk
+import tkinter as tk # janela pro jogo rodar
 from tkinter import messagebox  # janela de vitória
 
 jogador = "X"
@@ -41,7 +41,7 @@ def reiniciar():
     for x in range(3):
         for y in range(3):
             botoes[x][y]["text"] = ""
-
+# título do jogo
 root = tk.Tk()
 root.title("Jogo da Velha - criador -> Henrique S.")
 
@@ -53,6 +53,7 @@ for x in range(3):
                                  command=lambda x=x, y=y: clicar(x, y))
         botoes[x][y].grid(row=x, column=y)
 
-root.mainloop()
+root.mainloop() # serve pra iniciar...
 
             
+
