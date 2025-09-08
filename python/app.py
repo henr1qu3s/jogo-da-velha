@@ -1,5 +1,5 @@
-import tkinter as tk # janela pro jogo rodar
-from tkinter import messagebox  # janela de vitória
+import tkinter as tk  # janela pro jogo rodar
+from tkinter import messagebox  # janela de vitória/empate
 
 jogador = "X"
 
@@ -21,6 +21,13 @@ def verificar_vencedor():
     
     return False
 
+def verificar_empate():
+    for x in range(3):
+        for y in range(3):
+            if botoes[x][y]["text"] == "":  # ainda tem espaço vazio
+                return False
+    return True  # todos os espaços preenchidos
+
 def clicar(x, y):
     global jogador
     
@@ -29,6 +36,11 @@ def clicar(x, y):
         
         if verificar_vencedor():
             messagebox.showinfo("Fim de Jogo", f"🎉 Jogador {jogador} venceu!")
+            reiniciar()
+            return
+        
+        if verificar_empate():
+            messagebox.showinfo("Fim de Jogo", "😅 Deu empate!")
             reiniciar()
             return
         
@@ -41,6 +53,7 @@ def reiniciar():
     for x in range(3):
         for y in range(3):
             botoes[x][y]["text"] = ""
+
 # título do jogo
 root = tk.Tk()
 root.title("Jogo da Velha - criador -> Henrique S.")
@@ -53,7 +66,4 @@ for x in range(3):
                                  command=lambda x=x, y=y: clicar(x, y))
         botoes[x][y].grid(row=x, column=y)
 
-root.mainloop() # serve pra iniciar...
-
-            
-
+root.mainloop()  # serve pra iniciar...
