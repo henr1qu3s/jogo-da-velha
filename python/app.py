@@ -1,5 +1,4 @@
 import tkinter as tk  # janela pro jogo rodar
-from tkinter import messagebox  # janela de vitória/empate
 
 jogador = "X"
 
@@ -35,24 +34,31 @@ def clicar(x, y):
         botoes[x][y]["text"] = jogador
         
         if verificar_vencedor():
-            messagebox.showinfo("Fim de Jogo", f"🎉 Jogador {jogador} venceu!")
-            reiniciar()
+            resultado["text"] = f"🎉 Jogador {jogador} venceu!"
+            desativar_botoes()
             return
         
         if verificar_empate():
-            messagebox.showinfo("Fim de Jogo", "😅 Deu empate!")
-            reiniciar()
+            resultado["text"] = "😅 Deu empate!"
+            desativar_botoes()
             return
         
         # alterna o jogador
         jogador = "O" if jogador == "X" else "X"
 
+def desativar_botoes():
+    for x in range(3):
+        for y in range(3):
+            botoes[x][y]["state"] = "disabled"
+
 def reiniciar():
     global jogador
     jogador = "X"
+    resultado["text"] = "Jogo em andamento..."
     for x in range(3):
         for y in range(3):
             botoes[x][y]["text"] = ""
+            botoes[x][y]["state"] = "normal"
 
 # título do jogo
 root = tk.Tk()
@@ -66,4 +72,12 @@ for x in range(3):
                                  command=lambda x=x, y=y: clicar(x, y))
         botoes[x][y].grid(row=x, column=y)
 
-root.mainloop()  # serve pra iniciar...
+# Label para mostrar resultado
+resultado = tk.Label(root, text="Jogo em andamento...", font=("Arial", 14))
+resultado.grid(row=3, column=0, columnspan=3, pady=10)
+
+# Botão de reiniciar
+btn_reiniciar = tk.Button(root, text="🔄 Reiniciar", command=reiniciar)
+btn_reiniciar.grid(row=4, column=0, columnspan=3, pady=5)
+
+root.mainloop()
